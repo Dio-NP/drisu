@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3f0">
+  <link rel="icon" type="image/png" href="logo_dark.png?v=2">
+  <link rel="apple-touch-icon" href="logo_dark.png?v=2">
+  <title>DRISU</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, Helvetica, sans-serif;
+      --page-bg: #222;
+      --page-fg: #f4f3f0;
+      --page-muted: #c9c8c5;
+      --page-subtle: #969592;
+      --page-line: rgb(255 255 255 / 10%);
+      --accent: #49BFFF;
+      --toggle-outline: #f4f3f0;
+      --water-wave: #f4f3f0;
+      background: var(--page-bg);
+      color: var(--page-fg);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page-bg: #f4f3f0;
+      --page-fg: #222;
+      --page-muted: #555;
+      --page-subtle: #777;
+      --page-line: rgb(34 34 34 / 15%);
+      --accent: #2376a8;
+      --toggle-outline: #888;
+      --water-wave: #222;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--page-bg);
+    }
+
+    header, main, section, footer { position: relative; z-index: 1; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 88px;
+      padding: 0 clamp(24px, 6vw, 88px);
+      border-bottom: 1px solid var(--page-line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 4vw, 56px);
+    }
+
+    nav a {
+      color: var(--page-muted);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 160ms ease;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--page-fg); }
+    nav a:focus-visible, .theme-checkbox:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 6px; }
+
+    .theme-checkbox {
+      --toggle-size: 10.67px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 6.25em;
+      height: 3.125em;
+      flex: 0 0 auto;
+      background: linear-gradient(to right, #efefef 50%, #2a2a2a 50%) no-repeat;
+      background-size: 205%;
+      background-position: 0;
+      transition: .4s;
+      border: 1px solid var(--toggle-outline);
+      border-radius: 99em;
+      position: relative;
+      cursor: pointer;
+      font-size: var(--toggle-size);
+    }
+
+    .theme-checkbox::before {
+      content: "";
+      width: 2.25em;
+      height: 2.25em;
+      position: absolute;
+      top: .438em;
+      left: .438em;
+      background: linear-gradient(to right, #efefef 50%, #2a2a2a 50%) no-repeat;
+      background-size: 205%;
+      background-position: 100%;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    .theme-checkbox:checked::before {
+      left: calc(100% - 2.25em - .438em);
+      background-position: 0;
+    }
+
+    .theme-checkbox:checked { background-position: 100%; }
+
+    main {
+      display: grid;
+      min-height: calc(100vh - 89px);
+      place-items: center;
+      padding: 48px 24px 88px;
+    }
+
+    .brand {
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--page-fg);
+      font-size: clamp(72px, 18vw, 240px);
+      font-weight: 800;
+      letter-spacing: .075em;
+      line-height: .9;
+      text-align: center;
+    }
+
+    /* From Uiverse.io by nazeer004 - https://uiverse.io/nazeer004/lucky-falcon-66
+       MIT License, Copyright (c) mrhyddenn, mrhyddenn, nazeer004 (nazeer mukhasam) */
+    .drisu-loader {
+      position: relative;
+    }
+
+    .drisu-loader::before {
+      display: block;
+      content: "DRISU";
+      visibility: hidden;
+    }
+
+    .drisu-loader span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max-content;
+      color: #fff;
+      transform: translate(-50%, -50%);
+      font-size: inherit;
+      letter-spacing: inherit;
+      white-space: nowrap;
+    }
+
+    .drisu-loader span:nth-child(1) {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--page-fg);
+    }
+
+    .drisu-loader span:nth-child(2) {
+      color: var(--water-wave);
+      -webkit-text-stroke: 1.5px var(--page-fg);
+      animation: drisu-wave-fill 3s ease-in-out infinite;
+    }
+
+    @keyframes drisu-wave-fill {
+      0%, 100% {
+        clip-path: polygon(0% 45%, 15% 44%, 32% 50%, 54% 60%, 70% 61%, 84% 59%, 100% 52%, 100% 100%, 0% 100%);
+      }
+      50% {
+        clip-path: polygon(0% 60%, 16% 65%, 34% 66%, 51% 62%, 67% 50%, 84% 45%, 100% 46%, 100% 100%, 0% 100%);
+      }
+    }
+
+    .tagline {
+      margin: 20px 0 0;
+      color: var(--page-fg);
+      font-size: clamp(18px, calc(2vw + 2px), 24px);
+      font-weight: 700;
+      letter-spacing: .025em;
+    }
+
+    .brand-logo {
+      display: block;
+      width: clamp(140px, 22vw, 240px);
+      height: auto;
+      margin: 34px auto 0;
+    }
+
+    .product {
+      display: flex;
+      min-height: 55vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px clamp(24px, 14vw, 200px);
+      border-top: 1px solid var(--page-line);
+      scroll-margin-top: 24px;
+      text-align: center;
+    }
+
+    .product h2 {
+      margin: 0 0 24px;
+      color: var(--page-fg);
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 600;
+    }
+
+    .product h2::after,
+    .about h2::after,
+    .mission h2::after {
+      display: block;
+      width: 44px;
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 999px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .product p {
+      max-width: 780px;
+      margin: 0;
+      color: var(--page-muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.8;
+    }
+
+    .process-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: min(100%, 820px);
+      margin: 54px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .process-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .process-step:not(:last-child)::after {
+      position: absolute;
+      z-index: 0;
+      top: 30px;
+      left: calc(50% + 30px);
+      width: calc(100% - 60px);
+      border-top: 1px solid var(--page-line);
+      content: "";
+    }
+
+    .process-icon {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 60px;
+      height: 60px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background: var(--page-bg);
+      color: var(--accent);
+    }
+
+    .process-icon svg { width: 27px; height: 27px; }
+
+    .process-step h3 {
+      margin: 17px 0 6px;
+      color: var(--page-fg);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .process-step p {
+      max-width: 190px;
+      margin: 0;
+      color: var(--page-subtle);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .product .disclaimer {
+      margin-top: 36px;
+      color: var(--page-subtle);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .about {
+      display: flex;
+      min-height: 55vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px clamp(24px, 14vw, 200px);
+      border-top: 1px solid var(--page-line);
+      scroll-margin-top: 24px;
+      text-align: center;
+    }
+
+    .about h2 {
+      margin: 0 0 24px;
+      color: var(--page-fg);
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 600;
+    }
+
+    .about-intro {
+      max-width: 780px;
+      margin: 0;
+      color: var(--page-muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.8;
+    }
+
+    .team-heading {
+      margin: 3.6em 0 28px;
+      color: var(--page-fg);
+      font-size: clamp(19px, 2.5vw, 27px);
+      font-weight: 700;
+    }
+
+    .team-list {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      gap: 24px;
+      max-width: 780px;
+      width: 100%;
+    }
+
+    .team-member {
+      position: relative;
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 26px 18px 20px;
+      overflow: hidden;
+      border: 1px solid var(--page-line);
+      border-radius: 18px;
+      background: var(--page-bg);
+      box-shadow: 0 12px 28px rgb(0 0 0 / 8%);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .team-member::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 46px;
+      height: 3px;
+      border-radius: 0 0 999px 999px;
+      background: var(--accent);
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .team-member:hover {
+      border-color: var(--accent);
+      box-shadow: 0 16px 34px rgb(0 0 0 / 13%);
+      transform: translateY(-4px);
+    }
+
+    .team-member img {
+      display: block;
+      width: clamp(96px, 12vw, 140px);
+      aspect-ratio: 1;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .team-profile {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .team-member p {
+      margin: 0;
+      color: var(--page-muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+    }
+
+    .team-title {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      justify-content: center;
+      margin-top: -8px;
+      padding: 2px 11px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: clamp(16px, 1.8vw, 19px);
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    /* From Uiverse.io by joe-watson-sbf - https://uiverse.io/joe-watson-sbf/rude-shrimp-21
+       MIT License, Copyright (c) joe-watson-sbf (Joseph Watzson) */
+    .team-bio {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 0;
+      max-height: 0;
+      margin: 0;
+      overflow: hidden;
+      color: var(--page-muted);
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.6;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: max-width .5s ease, max-height .5s ease, margin .5s ease, opacity .25s ease, visibility 0s linear 0s;
+    }
+
+    .team-member:hover .team-bio,
+    .team-member:focus-visible .team-bio {
+      max-width: 480px;
+      max-height: 280px;
+      margin-top: 2px;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .team-member:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .mission {
+      display: flex;
+      min-height: 55vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px clamp(24px, 14vw, 200px);
+      border-top: 1px solid var(--page-line);
+      scroll-margin-top: 24px;
+      text-align: center;
+    }
+
+    .mission h2 {
+      margin: 0 0 24px;
+      color: var(--page-fg);
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 600;
+    }
+
+    .mission p {
+      max-width: 780px;
+      margin: 0 0 22px;
+      color: var(--page-muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.8;
+    }
+
+    .mission p:last-child { margin-bottom: 0; }
+
+    .mission a {
+      color: var(--page-fg);
+      text-decoration: underline;
+      text-decoration-color: var(--page-subtle);
+      text-underline-offset: 3px;
+    }
+
+    .contact {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(48px, 12vw, 160px);
+      padding: 48px 24px;
+      border-top: 1px solid var(--page-line);
+      text-align: center;
+    }
+
+    .contact-block {
+      flex: 0 1 220px;
+      min-width: 150px;
+    }
+
+    .contact-block h2 {
+      margin: 0 0 10px;
+      color: var(--page-fg);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .contact-block a {
+      color: var(--page-muted);
+      font-size: 16px;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-block a:hover,
+    .contact-block a:focus-visible { color: var(--page-fg); }
+
+    .instagram-link {
+      display: inline-flex;
+      color: var(--page-muted);
+    }
+
+    .instagram-link svg { width: 22px; height: 22px; }
+    .instagram-link:hover { color: var(--page-fg); }
+
+    .social-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .linkedin-link {
+      display: inline-flex;
+      color: var(--page-muted);
+    }
+
+    .linkedin-link svg { width: 22px; height: 22px; }
+    .linkedin-link:hover { color: var(--page-fg); }
+
+    @media (max-width: 520px) {
+      header { justify-content: center; min-height: 76px; padding-inline: 12px; }
+      nav { gap: 10px; }
+      nav a { font-size: 10px; letter-spacing: .04em; }
+      .theme-checkbox { --toggle-size: 8px; }
+      main { min-height: calc(100vh - 77px); }
+      .team-list { flex-direction: column; align-items: center; gap: 16px; }
+      .team-member { flex: 1 1 auto; width: 100%; padding: 14px 12px; }
+      .team-profile { gap: 10px; }
+      .team-bio { font-size: 12px !important; line-height: 1.4; }
+      .team-member:hover .team-bio,
+      .team-member:focus-visible .team-bio { max-width: 100%; }
+      .contact { gap: 20px; padding-inline: 16px; }
+      .contact-block { flex: 1 1 0; min-width: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="#product">Product</a>
+      <a href="#about-us">About us</a>
+      <a href="#our-mission">Our mission</a>
+      <input class="theme-checkbox" type="checkbox" aria-label="Switch to dark mode">
+    </nav>
+  </header>
+  <main>
+    <div class="brand">
+      <h1 class="drisu-loader" aria-label="DRISU">
+        <span aria-hidden="true">DRISU</span>
+        <span aria-hidden="true">DRISU</span>
+      </h1>
+      <p class="tagline">Light the way to cleaner water</p>
+      <img class="brand-logo" src="logo_light.jpg" alt="DRISU logo" id="brand-logo">
+    </div>
+  </main>
+  <section class="product" id="product" aria-labelledby="product-heading">
+    <h2 id="product-heading">Product</h2>
+    <p>Our product is a new and innovative water filter that specializes in capturing and breaking down traces of antibiotic residues. Using the Nobel Prize-winning metal–organic framework (MOF), our MOF-integrated membrane is designed to capture these residues and break them down under visible light, providing cleaner and safer water for consumption. The product also incorporates sensors to monitor water quality in real time, informing users of any noticeable issues or changes in the water's contents. These sensors also check the filter itself by measuring whether it is operating correctly. They connect to an accessible app* where users can view all the data in a concise format.</p>
+    <ol class="process-flow" aria-label="How the filter works">
+      <li class="process-step">
+        <span class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 10 7-4 7 4v8l-7 4-7-4zM9 10l7 4 7-4M16 14v8M5 24l4-3m18 3-4-3M5 7l3 2m19-2-3 2" />
+          </svg>
+        </span>
+        <h3>Capture</h3>
+        <p>The MOF membrane catches residues</p>
+      </li>
+      <li class="process-step">
+        <span class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5" />
+            <path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.9 2.9m12.6 12.6 2.9 2.9m0-18.4-2.9 2.9M9.7 22.3l-2.9 2.9" />
+          </svg>
+        </span>
+        <h3>Break down</h3>
+        <p>Visible light helps break them down</p>
+      </li>
+      <li class="process-step">
+        <span class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="6" width="22" height="19" rx="3" />
+            <path d="M9 17h3l2-5 4 9 2-4h3M12 29h8" />
+          </svg>
+        </span>
+        <h3>Monitor</h3>
+        <p>Sensors check water quality and filter status</p>
+      </li>
+    </ol>
+    <p class="disclaimer">*App still in development phase</p>
+  </section>
+  <section class="about" id="about-us" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Us</h2>
+    <p class="about-intro">Our team consists of three high school students from Turkey and Albania. We met in China and joined forces to make our dream a reality, working across two continents to bring our vision to life.</p>
+    <h3 class="team-heading">Meet the Team</h3>
+    <div class="team-list" aria-label="Team members">
+      <div class="team-member" tabindex="0">
+        <div class="team-profile">
+          <img src="ruveyda.png" alt="Rüveyda Atici" loading="lazy">
+          <p>Rüveyda Atici</p>
+          <span class="team-title">CSO</span>
+        </div>
+        <p class="team-bio">Hello, I am Rüveyda Atici from Turkey, and I am the CSO of DRISU.</p>
+      </div>
+      <div class="team-member" tabindex="0">
+        <div class="team-profile">
+          <img src="sivel.png" alt="Sivel Tekeli" loading="lazy">
+          <p>Sivel Tekeli</p>
+          <span class="team-title">CBO</span>
+        </div>
+        <p class="team-bio">Hello, I am Sivel Tekeli from Turkey, and I am the CBO of DRISU.</p>
+      </div>
+      <div class="team-member" tabindex="0">
+        <div class="team-profile">
+          <img src="Dion.JPG" alt="Dion Piqani" loading="lazy">
+          <p>Dion Piqani</p>
+          <span class="team-title">CTO</span>
+        </div>
+        <p class="team-bio">Hello, I’m Dion Piqani, a 17-year-old Albanian currently studying in China at UWC Changshu. At DRISU, I’m the CTO. I’m developing and maintaining the website, integrating sensors into our filter’s design, and creating a program to display the data gathered by the sensors. For further inquiries, please contact me at dionpiqani@gmail.com.</p>
+      </div>
+    </div>
+  </section>
+  <section class="mission" id="our-mission" aria-labelledby="mission-heading">
+    <h2 id="mission-heading">Our Mission</h2>
+    <p>From the start our mission has been to make clean water more accessible and safe by addressing one of the most overlooked but nevertheless one of the most important aspects of modern water pollution, antibiotic residues. As pharmaceutical pollution becomes an increasingly relevant factor to consider, we believe that water filters should in turn evolve and keep up to address this critical issue.</p>
+    <p>Antibiotic residues in the environment may contribute to antibiotic resistance in bacteria. When bacteria become resistant, common infections can become more difficult, time-consuming, and expensive to treat. The <a href="https://www.who.int/publications/i/item/9789240097254" target="_blank" rel="noopener noreferrer">World Health Organization notes that antibiotic pollution can contribute to resistance</a>.</p>
+    <p>Through innovative materials and advanced filtration technology, we aim to develop an efficient, sustainable, and accessible solution that can be integrated into existing water filtration systems. By combining scientific innovation with a practical and user-friendly design, we strive to contribute to a future where clean and safe water isn’t a privilege but a basic aspect of every-day life.</p>
+  </section>
+  <footer class="contact">
+    <div class="contact-block">
+      <h2>Contact us:</h2>
+      <a href="mailto:dionpiqani@gmail.com">dionpiqani@gmail.com</a>
+    </div>
+    <div class="contact-block">
+      <h2>Follow us:</h2>
+      <div class="social-links">
+        <a class="instagram-link" href="https://www.instagram.com/teamdrisu/" target="_blank" rel="noopener noreferrer" aria-label="Follow DRISU on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a class="linkedin-link" href="https://www.linkedin.com/company/drisu/" target="_blank" rel="noopener noreferrer" aria-label="Follow DRISU on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.6 9h3.2v11.4H3.6V9Zm5.2 0h3.1v1.6h.05A3.4 3.4 0 0 1 15 8.8c3.3 0 3.9 2.1 3.9 4.8v6.8h-3.2v-6c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v6.1H8.8V9Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const themeToggle = document.querySelector('.theme-checkbox');
+
+    themeToggle.addEventListener('change', () => {
+      const lightMode = !themeToggle.checked;
+      document.documentElement.dataset.theme = lightMode ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-label', lightMode ? 'Switch to dark mode' : 'Switch to light mode');
+      document.querySelector('#brand-logo').src = lightMode ? 'logo_light.jpg' : 'logo_dark.png';
+    });
+  </script>
+</body>
+</html>
