@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3f0">
-  <link rel="icon" type="image/png" href="logo_dark.png?v=2">
-  <link rel="apple-touch-icon" href="logo_dark.png?v=2">
+  <link rel="icon" type="image/png" href="logo_dark_transparent.png">
+  <link rel="apple-touch-icon" href="logo_dark_transparent.png">
   <title>DRISU</title>
   <style>
     :root {
@@ -118,10 +118,49 @@
       min-height: calc(100vh - 89px);
       place-items: center;
       padding: 48px 24px 88px;
+      isolation: isolate;
+    }
+
+    main::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: url("honeycomb-home.png") center / cover no-repeat;
+      content: "";
+      pointer-events: none;
     }
 
     .brand {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
       text-align: center;
+    }
+
+    .brand::before {
+      position: absolute;
+      z-index: -2;
+      top: 2%;
+      left: 50%;
+      width: clamp(420px, 72vw, 940px);
+      height: clamp(300px, 48vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 30%, transparent) 0%, color-mix(in srgb, var(--accent) 15%, transparent) 48%, transparent 76%);
+      content: "";
+      filter: blur(24px);
+      opacity: .86;
+      pointer-events: none;
+      transform: translateX(-50%);
+      animation: halo-pulse 7s ease-in-out infinite;
+    }
+
+    @keyframes halo-pulse {
+      0%, 100% { opacity: .72; transform: translateX(-50%) scale(.97); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .brand::before { animation: none; }
     }
 
     h1 {
@@ -193,6 +232,14 @@
       margin: 34px auto 0;
     }
 
+    .hero-copy {
+      max-width: 620px;
+      margin: 22px auto 0;
+      color: var(--page-muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.7;
+    }
+
     .product {
       display: flex;
       min-height: 55vh;
@@ -239,6 +286,44 @@
       margin: 54px 0 0;
       padding: 0;
       list-style: none;
+    }
+
+    .filter-visual {
+      display: grid;
+      width: min(100%, 340px);
+      min-height: 190px;
+      place-items: center;
+      margin: 42px auto 0;
+      overflow: hidden;
+      border: 1px solid var(--page-line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 10%, var(--page-bg)), var(--page-bg) 70%);
+    }
+
+    .filter-visual svg { width: min(100%, 280px); height: auto; }
+
+    .filter-water {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: water-pulse 2.8s ease-in-out infinite;
+    }
+
+    .filter-glow {
+      animation: glow-pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes water-pulse {
+      0%, 100% { transform: translateY(0); opacity: .75; }
+      50% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: .35; }
+      50% { opacity: .75; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .filter-water, .filter-glow { animation: none; }
     }
 
     .process-step {
@@ -575,7 +660,8 @@
         <span aria-hidden="true">DRISU</span>
       </h1>
       <p class="tagline">Light the way to cleaner water</p>
-      <img class="brand-logo" src="logo_light.jpg" alt="DRISU logo" id="brand-logo">
+      <img class="brand-logo" src="logo_light_transparent.png" alt="DRISU logo" id="brand-logo">
+      <p class="hero-copy">We’re developing a smarter water filter designed to target antibiotic residues, with sensors that monitor filter performance.</p>
     </div>
   </main>
   <section class="product" id="product" aria-labelledby="product-heading">
@@ -612,6 +698,26 @@
         <p>Sensors check water quality and filter status</p>
       </li>
     </ol>
+    <figure class="filter-visual" aria-label="Illustration of water passing through a DRISU filter">
+      <svg viewBox="0 0 280 180" role="img" aria-labelledby="filter-visual-title">
+        <title id="filter-visual-title">Water flowing through a light-powered filter</title>
+        <defs>
+          <linearGradient id="filter-water-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#49BFFF" />
+            <stop offset="1" stop-color="#2376a8" />
+          </linearGradient>
+        </defs>
+        <path d="M18 90h42m160 0h42" fill="none" stroke="var(--page-line)" stroke-width="3" stroke-linecap="round" />
+        <path class="filter-water" d="M22 90h42m152 0h42" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 9" />
+        <rect x="64" y="35" width="152" height="110" rx="28" fill="var(--page-bg)" stroke="var(--accent)" stroke-width="2" />
+        <rect x="83" y="53" width="114" height="74" rx="18" fill="color-mix(in srgb, var(--accent) 8%, var(--page-bg))" stroke="var(--page-line)" />
+        <path d="M107 54v72m14-72v72m14-72v72m14-72v72m14-72v72" stroke="var(--page-line)" stroke-width="2" />
+        <path class="filter-glow" d="M132 26 140 12m17 23 13-11m-56 11-13-11" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="140" cy="90" r="20" fill="color-mix(in srgb, var(--accent) 13%, var(--page-bg))" stroke="var(--accent)" />
+        <path d="M140 77c-6 8-9 12-9 17a9 9 0 0 0 18 0c0-5-3-9-9-17Z" fill="url(#filter-water-gradient)" />
+        <circle cx="140" cy="96" r="3" fill="#fff" opacity=".85" />
+      </svg>
+    </figure>
     <p class="disclaimer">*App still in development phase</p>
   </section>
   <section class="about" id="about-us" aria-labelledby="about-heading">
@@ -681,7 +787,7 @@
       const lightMode = !themeToggle.checked;
       document.documentElement.dataset.theme = lightMode ? 'light' : 'dark';
       themeToggle.setAttribute('aria-label', lightMode ? 'Switch to dark mode' : 'Switch to light mode');
-      document.querySelector('#brand-logo').src = lightMode ? 'logo_light.jpg' : 'logo_dark.png';
+      document.querySelector('#brand-logo').src = lightMode ? 'logo_light_transparent.png' : 'logo_dark_transparent.png';
     });
   </script>
 </body>
